@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>A Secret Message From The Tooth Fairy ✨</title>
+  <style>
+    :root {
+      --bg-top: #0b1326;
+      --bg-mid: #16233f;
+      --bg-bot: #0c1428;
+      --gold: #e6c373;
+      --gold-soft: #f7e4b4;
+      --gold-deep: #b88c35;
+      --cream: #fcf7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 18%, #22355c 0%, var(--bg-mid) 42%, var(--bg-bot) 100%);
+      color: var(--cream);
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Soft ambient twinkling stars */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      box-shadow: 0 0 8px 2px rgba(247, 228, 180, 0.65);
+      animation: twinkle var(--d, 4s) ease-in-out infinite alternate;
+      opacity: 0.25;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.15; transform: scale(0.8); }
+      100% { opacity: 0.95; transform: scale(1.35); }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 28px;
+      gap: 14px;
+    }
+
+    .header {
+      text-align: center;
+      max-width: 420px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(230, 195, 115, 0.42);
+      background: rgba(230, 195, 115, 0.08);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(22px, 5.5vw, 29px);
+      font-weight: 400;
+      line-height: 1.22;
+      color: var(--cream);
+      text-shadow: 0 2px 18px rgba(230, 195, 115, 0.28);
+    }
+    .subtitle {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      color: rgba(252, 247, 235, 0.78);
+      margin-top: 6px;
+    }
+
+    .frame-wrap {
+      width: 100%;
+      max-width: 390px;
+      padding: 7px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(247, 228, 180, 0.75), rgba(184, 140, 53, 0.45), rgba(247, 228, 180, 0.7));
+      box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.55),
+        0 0 36px rgba(230, 195, 115, 0.22);
+    }
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 70svh;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #090f1e;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #090f1e;
+    }
+
+    /* Magical Tap-to-Play Overlay */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 28px 20px;
+      background: linear-gradient(to top, rgba(8, 14, 28, 0.82) 0%, rgba(8, 14, 28, 0.22) 45%, rgba(8, 14, 28, 0.05) 100%);
+      cursor: pointer;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      border: 1.5px solid #fff3cf;
+      background: linear-gradient(135deg, #f3d58d 0%, #c89738 100%);
+      color: #241907;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 24px rgba(243, 213, 141, 0.55);
+      transition: transform 0.18s ease;
+    }
+    .overlay:active .play-btn {
+      transform: scale(0.96);
+    }
+    .play-icon {
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 7px 0 7px 12px;
+      border-color: transparent transparent transparent #241907;
+      margin-left: 2px;
+    }
+    .sound-tip {
+      margin-top: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      color: var(--gold-soft);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    .controls-bar {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .replay-btn {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 195, 115, 0.65);
+      background: rgba(230, 195, 115, 0.15);
+      color: var(--gold-soft);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .replay-btn.visible {
+      display: inline-flex;
+    }
+
+    footer {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11.5px;
+      color: rgba(252, 247, 235, 0.48);
+      text-align: center;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="header">
+      <div class="badge">✨ Royal Fairy Forest Delivery ✨</div>
+      <h1>A Secret Message From The Tooth Fairy</h1>
+      <p class="subtitle">Turn your volume up and tap play for a magical surprise!</p>
+    </header>
+
+    <div class="frame-wrap">
+      <div class="video-box">
+        <video
+          id="fairyVideo"
+          poster="poster.jpg"
+          playsinline
+          webkit-playsinline
+          preload="metadata"
+          controlsList="nodownload"
+        >
+          <source src="fairy-message.mp4" type="video/mp4">
+          Your browser does not support video playback.
+        </video>
+
+        <div class="overlay" id="playOverlay" role="button" tabindex="0" aria-label="Play Tooth Fairy video message">
+          <div class="play-btn">
+            <span class="play-icon" aria-hidden="true"></span>
+            <span id="btnLabel">Watch Secret Message</span>
+          </div>
+          <div class="sound-tip">🔊 Sound on for fairy magic</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <button class="replay-btn" id="replayBtn" type="button">✨ Watch Magic Again</button>
+    </div>
+
+    <footer>Exclusively for Cozy Art House Families • Private Keepsake Video</footer>
+  </main>
+
+  <script>
+    // Gentle twinkling starfield
+    (function () {
+      const wrap = document.getElementById("stars");
+      const coords = [
+        [8,10,3.2],[18,22,4.5],[28,8,3.8],[42,14,5.1],[68,9,3.6],[84,18,4.8],[92,32,3.4],
+        [12,48,4.2],[88,54,5.0],[15,74,3.9],[82,78,4.4],[25,88,3.5],[74,90,4.7],[52,6,4.0]
+      ];
+      coords.forEach(([x, y, d]) => {
+        const s = document.createElement("span");
+        s.className = "star";
+        s.style.left = x + "%";
+        s.style.top = y + "%";
+        s.style.setProperty("--d", d + "s");
+        wrap.appendChild(s);
+      });
+    })();
+
+    const video = document.getElementById("fairyVideo");
+    const overlay = document.getElementById("playOverlay");
+    const btnLabel = document.getElementById("btnLabel");
+    const replayBtn = document.getElementById("replayBtn");
+
+    function startMagic() {
+      video.muted = false;
+      video.controls = true;
+      overlay.classList.add("hidden");
+      replayBtn.classList.remove("visible");
+      const p = video.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          overlay.classList.remove("hidden");
+        });
+      }
+    }
+
+    overlay.addEventListener("click", startMagic);
+    overlay.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        startMagic();
+      }
+    });
+
+    video.addEventListener("ended", () => {
+      btnLabel.textContent = "Watch Magic Again ✨";
+      overlay.classList.remove("hidden");
+      replayBtn.classList.add("visible");
+    });
+
+    replayBtn.addEventListener("click", () => {
+      video.currentTime = 0;
+      startMagic();
+    });
+  </script>
+</body>
+</html>
