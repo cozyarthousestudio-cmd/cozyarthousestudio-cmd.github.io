@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>A Secret Message From The Easter Bunny ✨</title>
+  <style>
+    :root {
+      --bg-sun: #3f6349;
+      --bg-mid: #233c2c;
+      --bg-bot: #122218;
+      --gold: #e7c574;
+      --gold-soft: #fae8b8;
+      --gold-deep: #b68934;
+      --cream: #fcf7eb;
+      --sage-glow: rgba(167, 191, 168, 0.22);
+      --petal-cream: rgba(252, 245, 229, 0.72);
+      --petal-peach: rgba(242, 198, 178, 0.65);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(ellipse 85% 42% at 50% 8%, rgba(245, 217, 138, 0.18) 0%, rgba(245, 217, 138, 0) 68%),
+        radial-gradient(circle at 50% 18%, var(--bg-sun) 0%, var(--bg-mid) 46%, var(--bg-bot) 100%);
+      color: var(--cream);
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Ambient sunlit meadow fireflies & drifting spring blossoms */
+    .meadow-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .firefly {
+      position: absolute;
+      width: var(--sz, 4px);
+      height: var(--sz, 4px);
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff8d9 0%, var(--gold-soft) 45%, rgba(231, 197, 116, 0) 100%);
+      box-shadow: 0 0 10px 3px rgba(247, 225, 155, 0.65);
+      opacity: 0.2;
+      animation:
+        fireflyTwinkle var(--d, 4.2s) ease-in-out var(--delay, 0s) infinite alternate,
+        fireflyFloat var(--fd, 7s) ease-in-out var(--delay, 0s) infinite alternate;
+    }
+    @keyframes fireflyTwinkle {
+      0% { opacity: 0.18; transform: scale(0.78); }
+      100% { opacity: 0.96; transform: scale(1.38); }
+    }
+    @keyframes fireflyFloat {
+      0% { margin-top: 0px; margin-left: 0px; }
+      100% { margin-top: -16px; margin-left: 10px; }
+    }
+
+    .blossom {
+      position: absolute;
+      top: -24px;
+      width: var(--w, 10px);
+      height: var(--h, 7px);
+      border-radius: 75% 25% 70% 30% / 60% 40% 60% 40%;
+      background: var(--col, var(--petal-cream));
+      box-shadow: 0 0 6px rgba(252, 247, 235, 0.28);
+      opacity: 0;
+      animation: blossomDrift var(--bd, 14s) linear var(--bdelay, 0s) infinite;
+    }
+    @keyframes blossomDrift {
+      0% {
+        transform: translate3d(0, -10px, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% { opacity: 0.68; }
+      50% {
+        transform: translate3d(24px, 50vh, 0) rotate(165deg);
+        opacity: 0.52;
+      }
+      88% { opacity: 0.42; }
+      100% {
+        transform: translate3d(-14px, 104vh, 0) rotate(330deg);
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .firefly, .blossom { animation: none; opacity: 0.35; }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 28px;
+      gap: 14px;
+    }
+
+    .header {
+      text-align: center;
+      max-width: 430px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      border: 1px solid rgba(231, 197, 116, 0.46);
+      background: rgba(231, 197, 116, 0.11);
+      padding: 5px 15px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+    }
+    h1 {
+      font-size: clamp(22px, 5.5vw, 29px);
+      font-weight: 400;
+      line-height: 1.22;
+      color: var(--cream);
+      text-shadow: 0 2px 18px rgba(231, 197, 116, 0.32);
+    }
+    .subtitle {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      color: rgba(252, 247, 235, 0.82);
+      margin-top: 6px;
+    }
+
+    /* Antique Heirloom Gold Storybook Frame */
+    .frame-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      padding: 8px;
+      border-radius: 26px;
+      background: linear-gradient(
+        145deg,
+        rgba(250, 232, 184, 0.85) 0%,
+        rgba(182, 137, 52, 0.58) 38%,
+        rgba(247, 224, 166, 0.82) 70%,
+        rgba(166, 122, 42, 0.65) 100%
+      );
+      box-shadow:
+        0 22px 58px rgba(7, 16, 10, 0.62),
+        0 0 38px rgba(231, 197, 116, 0.24),
+        inset 0 1px 1px rgba(255, 250, 230, 0.65);
+    }
+    .frame-inner {
+      padding: 2px;
+      border-radius: 20px;
+      background: rgba(20, 36, 25, 0.72);
+    }
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 70svh;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #14251a;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #14251a;
+    }
+
+    /* Magical Tap-to-Play Overlay */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 28px 20px;
+      background: linear-gradient(
+        to top,
+        rgba(14, 28, 19, 0.84) 0%,
+        rgba(14, 28, 19, 0.24) 44%,
+        rgba(14, 28, 19, 0.04) 100%
+      );
+      cursor: pointer;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: 1.5px solid #fff5d6;
+      background: linear-gradient(135deg, #f6da92 0%, #c89738 100%);
+      color: #251a07;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow:
+        0 10px 28px rgba(7, 16, 10, 0.48),
+        0 0 26px rgba(246, 218, 146, 0.52);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .overlay:hover .play-btn {
+      box-shadow:
+        0 12px 32px rgba(7, 16, 10, 0.52),
+        0 0 34px rgba(246, 218, 146, 0.68);
+    }
+    .overlay:active .play-btn {
+      transform: scale(0.96);
+    }
+    .play-icon {
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 7px 0 7px 12px;
+      border-color: transparent transparent transparent #251a07;
+      margin-left: 2px;
+    }
+    .sound-tip {
+      margin-top: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      color: var(--gold-soft);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    .controls-bar {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .replay-btn {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(231, 197, 116, 0.68);
+      background: rgba(231, 197, 116, 0.16);
+      color: var(--gold-soft);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.16s ease;
+    }
+    .replay-btn:hover {
+      background: rgba(231, 197, 116, 0.25);
+    }
+    .replay-btn:active {
+      transform: scale(0.97);
+    }
+    .replay-btn.visible {
+      display: inline-flex;
+    }
+
+    footer {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11.5px;
+      color: rgba(252, 247, 235, 0.54);
+      text-align: center;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="meadow-ambient" id="meadowAmbient" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="header">
+      <div class="badge">✨ Secret Spring Meadow Delivery ✨</div>
+      <h1>A Secret Message From The Easter Bunny</h1>
+      <p class="subtitle">Turn your volume up and tap play for a magical Easter surprise!</p>
+    </header>
+
+    <div class="frame-wrap">
+      <div class="frame-inner">
+        <div class="video-box">
+          <video
+            id="bunnyVideo"
+            poster="poster.jpg"
+            playsinline
+            webkit-playsinline
+            preload="metadata"
+            controlsList="nodownload"
+          >
+            <source src="bunny-message.mp4" type="video/mp4">
+            Your browser does not support video playback.
+          </video>
+
+          <div class="overlay" id="playOverlay" role="button" tabindex="0" aria-label="Play Easter Bunny secret video message">
+            <div class="play-btn">
+              <span class="play-icon" aria-hidden="true"></span>
+              <span id="btnLabel">Watch Secret Message</span>
+            </div>
+            <div class="sound-tip">🔊 Sound on for Easter Bunny magic</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <button class="replay-btn" id="replayBtn" type="button">✨ Watch Magic Again</button>
+    </div>
+
+    <footer>Exclusively for Cozy Art House Families • Private Keepsake Video</footer>
+  </main>
+
+  <script>
+    // Sunlit golden meadow fireflies & soft drifting spring blossoms
+    (function () {
+      const wrap = document.getElementById("meadowAmbient");
+      const fireflies = [
+        [7,11,3.2,4,0.2,6.4],[17,24,4.4,5,1.1,7.8],[27,9,3.7,3,0.6,6.0],
+        [44,12,5.0,4,1.8,8.2],[66,8,3.6,5,0.4,7.0],[83,17,4.7,4,1.4,7.4],
+        [92,31,3.5,3,0.9,6.6],[11,47,4.3,5,1.6,8.0],[89,53,4.9,4,0.3,7.2],
+        [14,73,3.9,4,1.2,6.8],[84,77,4.5,5,0.7,7.6],[23,89,3.6,3,1.5,6.2],
+        [74,91,4.6,4,0.5,7.9],[51,6,4.1,4,1.0,7.1],[6,62,3.4,3,2.0,6.5],
+        [94,68,4.2,4,1.3,7.5]
+      ];
+      fireflies.forEach(([x, y, d, sz, delay, fd]) => {
+        const f = document.createElement("span");
+        f.className = "firefly";
+        f.style.left = x + "%";
+        f.style.top = y + "%";
+        f.style.setProperty("--d", d + "s");
+        f.style.setProperty("--sz", sz + "px");
+        f.style.setProperty("--delay", delay + "s");
+        f.style.setProperty("--fd", fd + "s");
+        wrap.appendChild(f);
+      });
+
+      const blossoms = [
+        [9, 13, 0.5, 10, 7, "rgba(252, 245, 229, 0.68)"],
+        [24, 16, 4.2, 9, 6, "rgba(246, 222, 162, 0.58)"],
+        [41, 14.5, 8.0, 11, 7, "rgba(242, 198, 178, 0.58)"],
+        [63, 15.5, 2.1, 8, 6, "rgba(252, 245, 229, 0.64)"],
+        [79, 13.5, 6.4, 10, 7, "rgba(246, 222, 162, 0.56)"],
+        [91, 17, 10.2, 9, 6, "rgba(242, 198, 178, 0.54)"],
+        [15, 15, 11.4, 8, 5, "rgba(252, 245, 229, 0.58)"],
+        [54, 16.5, 12.8, 10, 6, "rgba(214, 232, 212, 0.54)"]
+      ];
+      blossoms.forEach(([x, bd, bdelay, w, h, col]) => {
+        const p = document.createElement("span");
+        p.className = "blossom";
+        p.style.left = x + "%";
+        p.style.setProperty("--bd", bd + "s");
+        p.style.setProperty("--bdelay", "-" + bdelay + "s");
+        p.style.setProperty("--w", w + "px");
+        p.style.setProperty("--h", h + "px");
+        p.style.setProperty("--col", col);
+        wrap.appendChild(p);
+      });
+    })();
+
+    const video = document.getElementById("bunnyVideo");
+    const overlay = document.getElementById("playOverlay");
+    const btnLabel = document.getElementById("btnLabel");
+    const replayBtn = document.getElementById("replayBtn");
+
+    function startMagic() {
+      video.muted = false;
+      video.controls = true;
+      overlay.classList.add("hidden");
+      replayBtn.classList.remove("visible");
+      const p = video.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          overlay.classList.remove("hidden");
+        });
+      }
+    }
+
+    overlay.addEventListener("click", startMagic);
+    overlay.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        startMagic();
+      }
+    });
+
+    video.addEventListener("ended", () => {
+      btnLabel.textContent = "Watch Magic Again ✨";
+      overlay.classList.remove("hidden");
+      replayBtn.classList.add("visible");
+    });
+
+    replayBtn.addEventListener("click", () => {
+      video.currentTime = 0;
+      startMagic();
+    });
+  </script>
+</body>
+</html>
